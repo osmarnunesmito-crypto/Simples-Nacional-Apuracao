@@ -1,0 +1,2018 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Apurador DAS — Simples Nacional (SMM &amp; Simone Eleonora)</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Fonte Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- SheetJS para importar/exportar planilhas (.xlsx, .xls, .csv) -->
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+
+  <!-- PDF.js para extração de texto de NFS-e em PDF -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+
+  <!-- Tesseract.js para OCR de PDFs escaneados / imagem -->
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+
+  <!-- Microsoft OneDrive File Picker SDK v7.2 -->
+  <script type="text/javascript" src="https://js.live.net/v7.2/OneDrive.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            abyss: {
+              950: '#030816',
+              900: '#061028',
+              800: '#0a193b',
+              700: '#102654',
+              600: '#173673',
+            },
+            gold: {
+              200: '#fef08a',
+              300: '#fde047',
+              400: '#facc15',
+              500: '#eab308',
+              600: '#ca8a04',
+            },
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      color-scheme: dark;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background:
+        radial-gradient(circle at 12% 8%, rgba(234, 179, 8, 0.14), transparent 34%),
+        radial-gradient(circle at 88% 14%, rgba(37, 99, 235, 0.24), transparent 40%),
+        radial-gradient(circle at 50% 100%, rgba(16, 38, 84, 0.65), transparent 55%),
+        linear-gradient(155deg, #030816 0%, #07132e 45%, #0c1f47 100%);
+      color: #ffffff;
+      min-height: 100vh;
+    }
+
+    .glass-panel {
+      background: linear-gradient(160deg, rgba(13, 29, 66, 0.84) 0%, rgba(6, 15, 38, 0.92) 100%);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(250, 204, 21, 0.24);
+      box-shadow: 0 18px 40px -18px rgba(0, 0, 0, 0.75), inset 0 1px 0 0 rgba(255, 255, 255, 0.08);
+    }
+
+    .glass-subpanel {
+      background: linear-gradient(150deg, rgba(16, 38, 84, 0.62) 0%, rgba(7, 17, 42, 0.82) 100%);
+      border: 1px solid rgba(250, 204, 21, 0.18);
+    }
+
+    .gold-gradient-text {
+      background: linear-gradient(135deg, #fff3b0 0%, #facc15 48%, #d99b00 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #facc15 0%, #eab308 55%, #ca8a04 100%);
+      color: #050d21;
+      font-weight: 700;
+      box-shadow: 0 8px 22px -6px rgba(234, 179, 8, 0.55);
+      transition: transform 0.15s ease, filter 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .btn-gold:hover {
+      filter: brightness(1.07);
+      transform: translateY(-1px);
+      box-shadow: 0 12px 26px -6px rgba(250, 204, 21, 0.68);
+    }
+
+    .btn-gold:active {
+      transform: translateY(0);
+    }
+
+    .btn-deep {
+      background: linear-gradient(135deg, rgba(23, 54, 115, 0.9) 0%, rgba(10, 25, 59, 0.96) 100%);
+      color: #ffffff;
+      border: 1px solid rgba(250, 204, 21, 0.34);
+      transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .btn-deep:hover {
+      border-color: rgba(250, 204, 21, 0.72);
+      background: linear-gradient(135deg, rgba(30, 68, 142, 0.95) 0%, rgba(13, 32, 74, 0.98) 100%);
+      transform: translateY(-1px);
+    }
+
+    .input-abyss {
+      background: rgba(4, 11, 28, 0.78);
+      border: 1px solid rgba(250, 204, 21, 0.28);
+      color: #ffffff;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .input-abyss:focus {
+      outline: none;
+      border-color: #facc15;
+      box-shadow: 0 0 0 3px rgba(250, 204, 21, 0.18);
+    }
+
+    .input-abyss option {
+      background-color: #07132e;
+      color: #ffffff;
+    }
+
+    .tab-active {
+      background: linear-gradient(135deg, #facc15 0%, #eab308 100%);
+      color: #050d21;
+      font-weight: 700;
+      box-shadow: 0 6px 18px -4px rgba(234, 179, 8, 0.5);
+    }
+
+    .tab-inactive {
+      background: rgba(10, 25, 59, 0.65);
+      color: #f8fafc;
+      border: 1px solid rgba(250, 204, 21, 0.2);
+    }
+
+    .tab-inactive:hover {
+      border-color: rgba(250, 204, 21, 0.55);
+      color: #fde047;
+    }
+
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #0f172a !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .glass-panel, .glass-subpanel {
+        background: #ffffff !important;
+        color: #0f172a !important;
+        border: 1px solid #cbd5e1 !important;
+        box-shadow: none !important;
+      }
+      .gold-gradient-text {
+        background: none !important;
+        -webkit-text-fill-color: #92400e !important;
+        color: #92400e !important;
+      }
+    }
+  </style>
+</head>
+<body class="text-white antialiased selection:bg-gold-400 selection:text-abyss-950">
+
+  <!-- Cabeçalho Principal -->
+  <header class="sticky top-0 z-30 border-b border-gold-400/25 bg-abyss-950/85 backdrop-blur-xl no-print">
+    <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-4 py-3.5 sm:px-6">
+      <div class="flex items-center gap-3.5">
+        <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-gold-300 via-gold-500 to-amber-700 text-abyss-950 shadow-lg shadow-gold-500/25">
+          <i data-lucide="landmark" class="h-6 w-6 stroke-[2.4]"></i>
+        </div>
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <h1 class="text-lg font-extrabold tracking-tight sm:text-xl">
+              Apurador <span class="gold-gradient-text">DAS • Simples Nacional</span>
+            </h1>
+            <span id="storageBadge" class="inline-flex items-center gap-1.5 rounded-full border border-gold-400/35 bg-abyss-800/90 px-2.5 py-0.5 text-[11px] font-semibold text-gold-300">
+              <i data-lucide="database" class="h-3 w-3 text-gold-400"></i>
+              <span>Local + Cloud Pronto</span>
+            </span>
+          </div>
+          <p class="text-xs text-slate-200/85">
+            Controle de NFS-e em PDF/Planilha, OneDrive e Estimativa de Impostos — <strong class="text-gold-300">SMM</strong> &amp; <strong class="text-gold-300">SIMONE ELEONORA</strong>
+          </p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2.5">
+        <label for="competenciaInput" class="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-gold-300">
+          <i data-lucide="calendar-range" class="h-4 w-4 text-gold-400"></i>
+          Competência
+        </label>
+        <input
+          id="competenciaInput"
+          type="month"
+          value="2026-10"
+          class="input-abyss rounded-xl px-3 py-2 text-sm font-semibold text-white"
+        />
+
+        <button
+          id="btnOneDrive"
+          type="button"
+          class="btn-gold inline-flex items-center gap-2 rounded-xl px-3.5 py-2 text-xs sm:text-sm cursor-pointer"
+        >
+          <i data-lucide="cloud" class="h-4 w-4"></i>
+          <span>Importar OneDrive</span>
+        </button>
+
+        <label
+          for="fileInput"
+          class="btn-deep inline-flex items-center gap-2 rounded-xl px-3.5 py-2 text-xs sm:text-sm font-semibold cursor-pointer"
+        >
+          <i data-lucide="file-up" class="h-4 w-4 text-gold-400"></i>
+          <span>PDF / Planilha</span>
+        </label>
+        <input
+          id="fileInput"
+          type="file"
+          multiple
+          accept=".pdf,.xlsx,.xls,.csv,.xml,.json"
+          class="hidden"
+        />
+      </div>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-7xl space-y-6 px-4 py-6 sm:px-6">
+
+    <!-- Faixa de Boas-Vindas / Resumo da Competência -->
+    <section class="glass-panel rounded-2xl p-5 sm:p-6">
+      <div class="flex flex-col justify-between gap-4 lg:flex-row lg:items-center">
+        <div class="space-y-1.5">
+          <div class="inline-flex items-center gap-2 rounded-full border border-gold-400/30 bg-gold-400/10 px-3 py-1 text-xs font-semibold text-gold-300">
+            <i data-lucide="sparkles" class="h-3.5 w-3.5 text-gold-400"></i>
+            <span>Apuração Mensal Consolidada • Competência <strong id="lblCompetencia" class="text-white">10/2026</strong></span>
+          </div>
+          <h2 class="text-xl font-bold text-white sm:text-2xl">
+            Estimativa Total de Impostos a Pagar: <span id="kpiTotalImpostos" class="gold-gradient-text font-extrabold">R$ 7.611,83</span>
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-200/85">
+            Soma automática das estimativas de <strong class="text-gold-300">SMM</strong> e <strong class="text-gold-300">SIMONE ELEONORA</strong> com base nas NFS-e emitidas no período selecionado.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2.5 no-print">
+          <button
+            id="btnNovaNota"
+            type="button"
+            class="btn-deep inline-flex items-center gap-2 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm font-semibold cursor-pointer"
+          >
+            <i data-lucide="plus-circle" class="h-4 w-4 text-gold-400"></i>
+            <span>Nova NFS-e</span>
+          </button>
+
+          <button
+            id="btnExportExcel"
+            type="button"
+            class="btn-deep inline-flex items-center gap-2 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm font-semibold cursor-pointer"
+          >
+            <i data-lucide="file-spreadsheet" class="h-4 w-4 text-gold-400"></i>
+            <span>Exportar Excel</span>
+          </button>
+
+          <button
+            id="btnExportCsv"
+            type="button"
+            class="btn-deep inline-flex items-center gap-2 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm font-semibold cursor-pointer"
+          >
+            <i data-lucide="download" class="h-4 w-4 text-gold-400"></i>
+            <span>CSV</span>
+          </button>
+
+          <button
+            id="btnPrint"
+            type="button"
+            class="btn-deep inline-flex items-center gap-2 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm font-semibold cursor-pointer"
+          >
+            <i data-lucide="printer" class="h-4 w-4 text-gold-400"></i>
+            <span>Imprimir / PDF</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 4 KPIs Principais -->
+      <div class="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        <div class="glass-subpanel rounded-xl p-4">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold uppercase tracking-wider text-gold-300">Faturamento Total</span>
+            <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-gold-400/15 text-gold-300">
+              <i data-lucide="wallet" class="h-4 w-4"></i>
+            </span>
+          </div>
+          <p id="kpiFaturamentoGeral" class="mt-2 text-2xl font-extrabold text-white">R$ 86.780,00</p>
+          <p id="kpiQtdNotas" class="mt-1 text-xs text-slate-300">12 NFS-e emitidas no mês</p>
+        </div>
+
+        <div class="glass-subpanel rounded-xl p-4">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold uppercase tracking-wider text-gold-300">Serviço Sem Retenção</span>
+            <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-gold-400/15 text-gold-300">
+              <i data-lucide="check-circle-2" class="h-4 w-4"></i>
+            </span>
+          </div>
+          <p id="kpiSemRetencaoGeral" class="mt-2 text-2xl font-extrabold text-white">R$ 38.650,00</p>
+          <p class="mt-1 text-xs text-slate-300">Notas sem destaque/retenção de ISS</p>
+        </div>
+
+        <div class="glass-subpanel rounded-xl p-4">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold uppercase tracking-wider text-gold-300">Serviço Com Retenção</span>
+            <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-gold-400/15 text-gold-300">
+              <i data-lucide="shield-check" class="h-4 w-4"></i>
+            </span>
+          </div>
+          <p id="kpiComRetencaoGeral" class="mt-2 text-2xl font-extrabold text-white">R$ 48.130,00</p>
+          <p id="kpiIssNotasGeral" class="mt-1 text-xs text-slate-300">ISS destacado nas notas: R$ 1.065,67</p>
+        </div>
+
+        <div class="glass-subpanel rounded-xl p-4 border-gold-400/45">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold uppercase tracking-wider text-gold-300">Total Impostos DAS</span>
+            <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-gold-400 text-abyss-950">
+              <i data-lucide="calculator" class="h-4 w-4 stroke-[2.4]"></i>
+            </span>
+          </div>
+          <p id="kpiImpostosCard" class="mt-2 text-2xl font-extrabold gold-gradient-text">R$ 7.611,83</p>
+          <p id="kpiSplitEmpresas" class="mt-1 text-xs text-slate-200">SMM: R$ 6.350,33 • Simone: R$ 1.261,50</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cards de Resumo por Empresa (SMM e SIMONE ELEONORA) -->
+    <section class="grid grid-cols-1 gap-6 lg:grid-cols-2">
+      <!-- Card SMM -->
+      <article class="glass-panel rounded-2xl p-5 sm:p-6">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-gold-400/20 pb-4">
+          <div class="flex items-center gap-3">
+            <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-gold-300 to-gold-600 text-abyss-950 font-extrabold">
+              <i data-lucide="building-2" class="h-5 w-5"></i>
+            </div>
+            <div>
+              <h3 class="text-lg font-extrabold text-white">Empresa: <span class="text-gold-300">SMM</span></h3>
+              <p id="smmQtdSub" class="text-xs text-slate-300">9 notas fiscais na competência</p>
+            </div>
+          </div>
+          <div class="text-right">
+            <span class="block text-[11px] font-semibold uppercase tracking-wider text-gold-300">Estimativa Imposto</span>
+            <span id="smmImpostoValor" class="text-xl font-extrabold gold-gradient-text">R$ 6.350,33</span>
+          </div>
+        </div>
+
+        <div class="mt-4 grid grid-cols-3 gap-2.5 text-center">
+          <div class="rounded-xl border border-rose-400/30 bg-rose-950/35 p-3">
+            <span class="block text-[10px] font-bold uppercase tracking-wider text-rose-200">Sem Retenção</span>
+            <strong id="smmSemRet" class="mt-1 block text-sm font-extrabold text-white sm:text-base">R$ 38.650,00</strong>
+          </div>
+          <div class="rounded-xl border border-sky-400/30 bg-sky-950/35 p-3">
+            <span class="block text-[10px] font-bold uppercase tracking-wider text-sky-200">Com Retenção</span>
+            <strong id="smmComRet" class="mt-1 block text-sm font-extrabold text-white sm:text-base">R$ 40.630,00</strong>
+          </div>
+          <div class="rounded-xl border border-gold-400/45 bg-gold-400/15 p-3">
+            <span class="block text-[10px] font-bold uppercase tracking-wider text-gold-200">Total Serviço</span>
+            <strong id="smmTotal" class="mt-1 block text-sm font-extrabold text-gold-300 sm:text-base">R$ 79.280,00</strong>
+          </div>
+        </div>
+
+        <div class="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3 no-print">
+          <div>
+            <label for="smmAliqIss" class="mb-1 block text-[11px] font-semibold uppercase tracking-wider text-gold-300">ISS (%)</label>
+            <input id="smmAliqIss" type="number" step="0.01" min="0" value="2.01" class="input-abyss w-full rounded-xl px-3 py-2 text-sm font-semibold" />
+          </div>
+          <div>
+            <label for="smmAliqSn" class="mb-1 block text-[11px] font-semibold uppercase tracking-wider text-gold-300">Simples Nac. (%)</label>
+            <input id="smmAliqSn" type="number" step="0.01" min="0" value="6.00" class="input-abyss w-full rounded-xl px-3 py-2 text-sm font-semibold" />
+          </div>
+          <div>
+            <label class="mb-1 block text-[11px] font-semibold uppercase tracking-wider text-gold-300">Alíquota Combinada</label>
+            <div id="smmAliqCombinada" class="flex h-[42px] items-center justify-center rounded-xl border border-gold-400/35 bg-abyss-950/70 text-sm font-extrabold text-gold-300">
+              8,01%
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-300">
+          <span>ISS destacado nas notas: <strong id="smmIssNotas" class="text-white">R$ 816,67</strong></span>
+          <label class="inline-flex items-center gap-2 cursor-pointer select-none no-print">
+            <input id="smmAbaterIss" type="checkbox" class="h-4 w-4 rounded accent-amber-400" />
+            <span>Abater ISS retido das notas no cálculo</span>
+          </label>
+        </div>
+      </article>
+
+      <!-- Card SIMONE ELEONORA -->
+      <article class="glass-panel rounded-2xl p-5 sm:p-6">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-gold-400/20 pb-4">
+          <div class="flex items-center gap-3">
+            <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-gold-300 to-gold-600 text-abyss-950 font-extrabold">
+              <i data-lucide="briefcase" class="h-5 w-5"></i>
+            </div>
+            <div>
+              <h3 class="text-lg font-extrabold text-white">Empresa: <span class="text-gold-300">SIMONE ELEONORA</span></h3>
+              <p id="simoneQtdSub" class="text-xs text-slate-300">3 notas fiscais na competência</p>
+            </div>
+          </div>
+          <div class="text-right">
+            <span class="block text-[11px] font-semibold uppercase tracking-wider text-gold-300">Estimativa Imposto</span>
+            <span id="simoneImpostoValor" class="text-xl font-extrabold gold-gradient-text">R$ 1.261,50</span>
+          </div>
+        </div>
+
+        <div class="mt-4 grid grid-cols-3 gap-2.5 text-center">
+          <div class="rounded-xl border border-rose-400/30 bg-rose-950/35 p-3">
+            <span class="block text-[10px] font-bold uppercase tracking-wider text-rose-200">Sem Retenção</span>
+            <strong id="simoneSemRet" class="mt-1 block text-sm font-extrabold text-white sm:text-base">R$ 0,00</strong>
+          </div>
+          <div class="rounded-xl border border-sky-400/30 bg-sky-950/35 p-3">
+            <span class="block text-[10px] font-bold uppercase tracking-wider text-sky-200">Com Retenção</span>
+            <strong id="simoneComRet" class="mt-1 block text-sm font-extrabold text-white sm:text-base">R$ 7.500,00</strong>
+          </div>
+          <div class="rounded-xl border border-gold-400/45 bg-gold-400/15 p-3">
+            <span class="block text-[10px] font-bold uppercase tracking-wider text-gold-200">Total Serviço</span>
+            <strong id="simoneTotal" class="mt-1 block text-sm font-extrabold text-gold-300 sm:text-base">R$ 7.500,00</strong>
+          </div>
+        </div>
+
+        <div class="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3 no-print">
+          <div>
+            <label for="simoneAliqIss" class="mb-1 block text-[11px] font-semibold uppercase tracking-wider text-gold-300">ISS (%)</label>
+            <input id="simoneAliqIss" type="number" step="0.01" min="0" value="3.32" class="input-abyss w-full rounded-xl px-3 py-2 text-sm font-semibold" />
+          </div>
+          <div>
+            <label for="simoneAliqSn" class="mb-1 block text-[11px] font-semibold uppercase tracking-wider text-gold-300">Simples Nac. (%)</label>
+            <input id="simoneAliqSn" type="number" step="0.01" min="0" value="13.50" class="input-abyss w-full rounded-xl px-3 py-2 text-sm font-semibold" />
+          </div>
+          <div>
+            <label class="mb-1 block text-[11px] font-semibold uppercase tracking-wider text-gold-300">Alíquota Combinada</label>
+            <div id="simoneAliqCombinada" class="flex h-[42px] items-center justify-center rounded-xl border border-gold-400/35 bg-abyss-950/70 text-sm font-extrabold text-gold-300">
+              16,82%
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-300">
+          <span>ISS destacado nas notas: <strong id="simoneIssNotas" class="text-white">R$ 249,00</strong></span>
+          <label class="inline-flex items-center gap-2 cursor-pointer select-none no-print">
+            <input id="simoneAbaterIss" type="checkbox" class="h-4 w-4 rounded accent-amber-400" />
+            <span>Abater ISS retido das notas no cálculo</span>
+          </label>
+        </div>
+      </article>
+    </section>
+
+    <!-- Fila de Conferência Pré-Consolidação (PDF / OCR / Planilhas) -->
+    <section id="stagingSection" class="hidden glass-panel rounded-2xl p-5 sm:p-6 border-gold-400/60 no-print">
+      <div class="flex flex-col justify-between gap-3 border-b border-gold-400/25 pb-4 sm:flex-row sm:items-center">
+        <div class="flex items-center gap-3">
+          <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-gold-400 text-abyss-950">
+            <i data-lucide="file-check-2" class="h-5 w-5 stroke-[2.4]"></i>
+          </div>
+          <div>
+            <h3 class="text-lg font-extrabold text-white">
+              Conferência de NFS-e Importadas (<span id="stagingCount" class="text-gold-300">0</span>)
+            </h3>
+            <p class="text-xs text-slate-200">
+              Revise ou ajuste os campos extraídos (inclusive a <strong class="text-gold-300">NF 34</strong>) e clique em <strong>Consolidar Notas</strong> para somar no app.
+            </p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <button
+            id="btnDescartarStaging"
+            type="button"
+            class="btn-deep inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-semibold cursor-pointer"
+          >
+            <i data-lucide="x-circle" class="h-4 w-4 text-rose-300"></i>
+            <span>Descartar</span>
+          </button>
+          <button
+            id="btnConsolidarStaging"
+            type="button"
+            class="btn-gold inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs sm:text-sm cursor-pointer"
+          >
+            <i data-lucide="check-check" class="h-4 w-4"></i>
+            <span>Consolidar Notas</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="stagingList" class="mt-4 space-y-3"></div>
+    </section>
+
+    <!-- Navegação por Abas -->
+    <nav class="flex flex-wrap items-center gap-2.5 no-print" aria-label="Seções do aplicativo">
+      <button type="button" data-tab="notas" class="tab-btn tab-active inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs sm:text-sm cursor-pointer">
+        <i data-lucide="table-2" class="h-4 w-4"></i>
+        <span>Notas Fiscais (NFS-e)</span>
+      </button>
+      <button type="button" data-tab="onedrive" class="tab-btn tab-inactive inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs sm:text-sm cursor-pointer">
+        <i data-lucide="cloud-upload" class="h-4 w-4 text-gold-400"></i>
+        <span>OneDrive &amp; Importação PDF</span>
+      </button>
+      <button type="button" data-tab="cloud" class="tab-btn tab-inactive inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs sm:text-sm cursor-pointer">
+        <i data-lucide="flame" class="h-4 w-4 text-gold-400"></i>
+        <span>Firebase &amp; Configs</span>
+      </button>
+    </nav>
+
+    <!-- ABA 1: Tabela de Notas Fiscais -->
+    <section id="tab-notas" class="tab-panel glass-panel rounded-2xl p-5 sm:p-6">
+      <div class="flex flex-col justify-between gap-4 border-b border-gold-400/20 pb-4 md:flex-row md:items-center no-print">
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" data-empresa-filter="TODAS" class="empresa-filter-btn tab-active rounded-xl px-3.5 py-2 text-xs font-bold cursor-pointer">
+            Todas as Empresas
+          </button>
+          <button type="button" data-empresa-filter="SMM" class="empresa-filter-btn tab-inactive rounded-xl px-3.5 py-2 text-xs font-bold cursor-pointer">
+            SMM
+          </button>
+          <button type="button" data-empresa-filter="SIMONE ELEONORA" class="empresa-filter-btn tab-inactive rounded-xl px-3.5 py-2 text-xs font-bold cursor-pointer">
+            SIMONE ELEONORA
+          </button>
+        </div>
+
+        <div class="relative w-full md:w-80">
+          <i data-lucide="search" class="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-gold-400"></i>
+          <input
+            id="buscaNotaInput"
+            type="text"
+            placeholder="Buscar Nº NF, tomador ou CNPJ..."
+            class="input-abyss w-full rounded-xl py-2 pl-10 pr-3 text-sm"
+          />
+        </div>
+      </div>
+
+      <div class="mt-4 overflow-x-auto rounded-xl border border-gold-400/20">
+        <table class="w-full text-left text-xs sm:text-sm">
+          <thead class="bg-abyss-950/90 text-[11px] font-bold uppercase tracking-wider text-gold-300">
+            <tr>
+              <th class="px-3.5 py-3">Empresa</th>
+              <th class="px-3.5 py-3">Data</th>
+              <th class="px-3.5 py-3">NFS-e</th>
+              <th class="px-3.5 py-3">CPF/CNPJ</th>
+              <th class="px-3.5 py-3">Tomador</th>
+              <th class="px-3.5 py-3">Status</th>
+              <th class="px-3.5 py-3 text-right">Serviço</th>
+              <th class="px-3.5 py-3 text-right">ISS</th>
+              <th class="px-3.5 py-3 text-center">Retenção</th>
+              <th class="px-3.5 py-3 text-center no-print">Ações</th>
+            </tr>
+          </thead>
+          <tbody id="tabelaNotasBody" class="divide-y divide-gold-400/10 bg-abyss-900/45"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ABA 2: OneDrive & Importação PDF -->
+    <section id="tab-onedrive" class="tab-panel hidden glass-panel rounded-2xl p-5 sm:p-6 space-y-6">
+      <div class="grid grid-cols-1 gap-6 lg:grid-cols-2">
+        <!-- Dropzone para PDFs, Planilhas e XML -->
+        <div
+          id="dropZone"
+          class="flex flex-col items-center justify-center rounded-2xl border-2 border-dashed border-gold-400/45 bg-abyss-950/55 p-6 text-center transition hover:border-gold-400"
+        >
+          <div class="flex h-14 w-14 items-center justify-center rounded-2xl bg-gold-400/15 text-gold-300">
+            <i data-lucide="file-text" class="h-7 w-7"></i>
+          </div>
+          <h3 class="mt-3 text-base font-bold text-white">Arraste suas NFS-e em PDF ou Planilhas aqui</h3>
+          <p class="mt-1 max-w-md text-xs text-slate-300">
+            Suporta <strong>PDF</strong> (texto nativo ou escaneado com OCR), <strong>XLSX / XLS / CSV</strong>, <strong>XML</strong> e <strong>JSON</strong>. Ideal para importar a <strong>NF 34 da SMM</strong> e demais notas.
+          </p>
+          <label
+            for="fileInput"
+            class="btn-gold mt-4 inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs sm:text-sm cursor-pointer"
+          >
+            <i data-lucide="folder-open" class="h-4 w-4"></i>
+            <span>Selecionar Arquivos do Computador</span>
+          </label>
+        </div>
+
+        <!-- Microsoft OneDrive Picker -->
+        <div class="glass-subpanel flex flex-col justify-between rounded-2xl p-6">
+          <div>
+            <div class="flex items-center gap-3">
+              <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-sky-500/20 text-sky-300 border border-sky-400/35">
+                <i data-lucide="cloud" class="h-6 w-6"></i>
+              </div>
+              <div>
+                <h3 class="text-base font-bold text-white">Importação Direta do Microsoft OneDrive</h3>
+                <p id="onedriveStatusText" class="text-xs text-slate-300">
+                  Selecione PDFs ou planilhas armazenadas no seu OneDrive.
+                </p>
+              </div>
+            </div>
+
+            <div class="mt-4 space-y-2 text-xs text-slate-200">
+              <p class="flex items-start gap-2">
+                <i data-lucide="check" class="mt-0.5 h-4 w-4 shrink-0 text-gold-400"></i>
+                <span>Baixa o arquivo selecionado via OneDrive Picker e já executa a leitura de PDF/planilha para conferência.</span>
+              </p>
+              <p class="flex items-start gap-2">
+                <i data-lucide="check" class="mt-0.5 h-4 w-4 shrink-0 text-gold-400"></i>
+                <span>Se o App ID do OneDrive ainda não estiver configurado na aba <em>Firebase &amp; Configs</em>, você pode usar a pasta sincronizada do OneDrive pelo seletor de arquivos acima.</span>
+              </p>
+            </div>
+          </div>
+
+          <div class="mt-5 flex flex-wrap items-center gap-3">
+            <button
+              id="btnOneDriveTab"
+              type="button"
+              class="btn-gold inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs sm:text-sm cursor-pointer"
+            >
+              <i data-lucide="cloud-download" class="h-4 w-4"></i>
+              <span>Abrir Seletor do OneDrive</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Log / Diagnóstico de Extração -->
+      <div class="glass-subpanel rounded-2xl p-4 sm:p-5">
+        <div class="flex items-center justify-between">
+          <h4 class="flex items-center gap-2 text-sm font-bold text-gold-300">
+            <i data-lucide="terminal" class="h-4 w-4"></i>
+            <span>Registro de Importação e Leitura de PDF / OCR</span>
+          </h4>
+          <button id="btnLimparLog" type="button" class="text-xs font-semibold text-slate-300 hover:text-gold-300 cursor-pointer">
+            Limpar registro
+          </button>
+        </div>
+        <div id="importLogBox" class="mt-3 max-h-52 overflow-y-auto rounded-xl bg-abyss-950/85 p-3 font-mono text-xs text-slate-200 space-y-1.5 border border-gold-400/15">
+          <div class="text-gold-300">[PRONTO] Aguardando importação de PDF, planilha ou OneDrive...</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABA 3: Firebase & Configurações -->
+    <section id="tab-cloud" class="tab-panel hidden glass-panel rounded-2xl p-5 sm:p-6 space-y-6">
+      <div class="grid grid-cols-1 gap-6 lg:grid-cols-2">
+        <div class="glass-subpanel rounded-2xl p-5 space-y-3.5">
+          <h3 class="flex items-center gap-2 text-base font-bold text-gold-300">
+            <i data-lucide="cloud" class="h-5 w-5"></i>
+            <span>Configuração do Microsoft OneDrive (Client ID)</span>
+          </h3>
+          <p class="text-xs text-slate-300">
+            Informe o Application (Client) ID registrado no Microsoft Entra ID / Azure Portal para habilitar o popup nativo do OneDrive Picker.
+          </p>
+          <div>
+            <label for="cfgOneDriveClientId" class="mb-1 block text-xs font-semibold text-gold-300">OneDrive Client ID</label>
+            <input id="cfgOneDriveClientId" type="text" placeholder="Ex.: 00000000-0000-0000-0000-000000000000" class="input-abyss w-full rounded-xl px-3 py-2 text-sm" />
+          </div>
+          <div>
+            <label for="cfgFirebaseJson" class="mb-1 block text-xs font-semibold text-gold-300">Firebase Config (JSON do Projeto)</label>
+            <textarea
+              id="cfgFirebaseJson"
+              rows="5"
+              placeholder='{"apiKey":"...","authDomain":"...","projectId":"...","storageBucket":"...","messagingSenderId":"...","appId":"..."}'
+              class="input-abyss w-full rounded-xl px-3 py-2 font-mono text-xs"
+            ></textarea>
+          </div>
+          <div class="flex flex-wrap gap-2.5">
+            <button id="btnSalvarConfigs" type="button" class="btn-gold inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs sm:text-sm cursor-pointer">
+              <i data-lucide="save" class="h-4 w-4"></i>
+              <span>Salvar &amp; Conectar Firebase</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="glass-subpanel rounded-2xl p-5 space-y-3.5">
+          <h3 class="flex items-center gap-2 text-base font-bold text-gold-300">
+            <i data-lucide="flame" class="h-5 w-5"></i>
+            <span>Firebase Hosting &amp; Cloud Firestore</span>
+          </h3>
+          <p class="text-xs text-slate-300">
+            Os dados são salvos automaticamente no navegador e sincronizados com o Firestore quando o ambiente Firebase estiver ativo.
+          </p>
+          <div class="rounded-xl bg-abyss-950/80 p-3 font-mono text-xs text-slate-200 border border-gold-400/15 space-y-1">
+            <div>firebase init hosting</div>
+            <div># Pasta pública: public (com este index.html)</div>
+            <div>firebase deploy --only hosting</div>
+          </div>
+          <div class="flex flex-wrap gap-2.5 pt-1">
+            <button id="btnRestaurarPadrao" type="button" class="btn-deep inline-flex items-center gap-2 rounded-xl px-3.5 py-2 text-xs font-semibold cursor-pointer">
+              <i data-lucide="rotate-ccw" class="h-4 w-4 text-gold-400"></i>
+              <span>Restaurar Dados de Out/2026</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Modal de Adicionar / Editar NFS-e -->
+  <div id="modalNota" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 p-4 backdrop-blur-sm no-print">
+    <div class="glass-panel w-full max-w-xl rounded-2xl p-6 border-gold-400/50">
+      <div class="flex items-center justify-between border-b border-gold-400/20 pb-3">
+        <h3 id="modalNotaTitulo" class="text-lg font-extrabold text-white">Nova NFS-e</h3>
+        <button id="btnFecharModal" type="button" class="rounded-lg p-1.5 text-slate-300 hover:bg-abyss-800 hover:text-white cursor-pointer">
+          <i data-lucide="x" class="h-5 w-5"></i>
+        </button>
+      </div>
+
+      <form id="formNota" class="mt-4 grid grid-cols-1 gap-3.5 sm:grid-cols-2">
+        <input type="hidden" id="notaIdInput" />
+
+        <div>
+          <label for="notaEmpresaInput" class="mb-1 block text-xs font-semibold text-gold-300">Empresa</label>
+          <select id="notaEmpresaInput" class="input-abyss w-full rounded-xl px-3 py-2 text-sm">
+            <option value="SMM">SMM</option>
+            <option value="SIMONE ELEONORA">SIMONE ELEONORA</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="notaDataInput" class="mb-1 block text-xs font-semibold text-gold-300">Data (dd/mm/aaaa)</label>
+          <input id="notaDataInput" type="text" required placeholder="30/10/2026" class="input-abyss w-full rounded-xl px-3 py-2 text-sm" />
+        </div>
+
+        <div>
+          <label for="notaNumeroInput" class="mb-1 block text-xs font-semibold text-gold-300">Número da NFS-e</label>
+          <input id="notaNumeroInput" type="text" required placeholder="34" class="input-abyss w-full rounded-xl px-3 py-2 text-sm" />
+        </div>
+
+        <div>
+          <label for="notaCnpjInput" class="mb-1 block text-xs font-semibold text-gold-300">CPF/CNPJ do Tomador</label>
+          <input id="notaCnpjInput" type="text" placeholder="00.000.000/0001-00" class="input-abyss w-full rounded-xl px-3 py-2 text-sm" />
+        </div>
+
+        <div class="sm:col-span-2">
+          <label for="notaTomadorInput" class="mb-1 block text-xs font-semibold text-gold-300">Tomador</label>
+          <input id="notaTomadorInput" type="text" required placeholder="RAZÃO SOCIAL DO TOMADOR" class="input-abyss w-full rounded-xl px-3 py-2 text-sm" />
+        </div>
+
+        <div>
+          <label for="notaStatusInput" class="mb-1 block text-xs font-semibold text-gold-300">Status</label>
+          <select id="notaStatusInput" class="input-abyss w-full rounded-xl px-3 py-2 text-sm">
+            <option value="Emitida">Emitida</option>
+            <option value="Cancelada">Cancelada</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="notaRetencaoInput" class="mb-1 block text-xs font-semibold text-gold-300">Retenção ISS</label>
+          <select id="notaRetencaoInput" class="input-abyss w-full rounded-xl px-3 py-2 text-sm">
+            <option value="Sem Retenção">Sem Retenção</option>
+            <option value="Com Retenção">Com Retenção</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="notaServicoInput" class="mb-1 block text-xs font-semibold text-gold-300">Valor do Serviço (R$)</label>
+          <input id="notaServicoInput" type="number" step="0.01" min="0" required placeholder="0.00" class="input-abyss w-full rounded-xl px-3 py-2 text-sm" />
+        </div>
+
+        <div>
+          <label for="notaIssInput" class="mb-1 block text-xs font-semibold text-gold-300">Valor do ISS (R$)</label>
+          <input id="notaIssInput" type="number" step="0.01" min="0" required placeholder="0.00" class="input-abyss w-full rounded-xl px-3 py-2 text-sm" />
+        </div>
+
+        <div class="sm:col-span-2 mt-2 flex justify-end gap-2.5">
+          <button type="button" id="btnCancelarModal" class="btn-deep rounded-xl px-4 py-2 text-xs sm:text-sm font-semibold cursor-pointer">
+            Cancelar
+          </button>
+          <button type="submit" class="btn-gold rounded-xl px-5 py-2 text-xs sm:text-sm cursor-pointer">
+            Salvar NFS-e
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast de Notificação -->
+  <div id="toastBox" class="fixed bottom-5 right-5 z-50 hidden max-w-md rounded-xl border border-gold-400/50 bg-abyss-950/95 px-4 py-3 text-xs sm:text-sm font-semibold text-white shadow-2xl no-print">
+    <div class="flex items-center gap-2.5">
+      <i data-lucide="bell-ring" class="h-4 w-4 shrink-0 text-gold-400"></i>
+      <span id="toastMsg"></span>
+    </div>
+  </div>
+
+  <!-- Módulo Firebase Opcional + Aplicação Principal -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, setDoc, getDoc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    if (window.pdfjsLib) {
+      window.pdfjsLib.GlobalWorkerOptions.workerSrc =
+        "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+    }
+
+    const STORAGE_KEY = "apurador_das_smm_simone_v1";
+    const FIREBASE_CFG_KEY = "apurador_das_firebase_cfg_v1";
+
+    // Configuração padrão do projeto Firebase do usuário
+    const DEFAULT_FIREBASE_CONFIG = {
+      apiKey: "AIzaSyDoHFrDNgqhw6K4TqqnT6o4t9pfP1cGVgs",
+      authDomain: "simples-nacional-apuracao.firebaseapp.com",
+      projectId: "simples-nacional-apuracao",
+      storageBucket: "simples-nacional-apuracao.firebasestorage.app",
+      messagingSenderId: "637249418539",
+      appId: "1:637249418539:web:2888b79cc3cd7c1d34c16e",
+    };
+
+    const DEFAULT_ALIQUOTAS = {
+      SMM: { iss: 2.01, sn: 6.0, abaterIss: false },
+      "SIMONE ELEONORA": { iss: 3.32, sn: 13.5, abaterIss: false },
+    };
+
+    const INITIAL_NOTAS = [
+      // SMM — Outubro/2026
+      { id: "smm-25", empresa: "SMM", competencia: "2026-10", data: "30/10/2026", numero: "25", cnpj: "04.603.213/0001-69", tomador: "CIEAM CENTRO DA INDUSTRIA DO ESTADO DO AMAZONAS", status: "Emitida", servico: 5500.0, iss: 0.0, retencao: "Sem Retenção" },
+      { id: "smm-24", empresa: "SMM", competencia: "2026-10", data: "29/10/2026", numero: "24", cnpj: "04.603.213/0001-69", tomador: "CIEAM CENTRO DA INDUSTRIA DO ESTADO DO AMAZONAS", status: "Emitida", servico: 7200.0, iss: 0.0, retencao: "Sem Retenção" },
+      { id: "smm-23", empresa: "SMM", competencia: "2026-10", data: "26/10/2026", numero: "23", cnpj: "04.222.428/0001-30", tomador: "COIMPA INDUSTRIAL LTDA", status: "Emitida", servico: 35480.0, iss: 713.15, retencao: "Com Retenção" },
+      { id: "smm-22", empresa: "SMM", competencia: "2026-10", data: "21/10/2026", numero: "22", cnpj: "04.603.213/0001-69", tomador: "CIEAM CENTRO DA INDUSTRIA DO ESTADO DO AMAZONAS", status: "Emitida", servico: 9400.0, iss: 0.0, retencao: "Sem Retenção" },
+      { id: "smm-21", empresa: "SMM", competencia: "2026-10", data: "19/10/2026", numero: "21", cnpj: "08.038.545/0001-07", tomador: "NATUREZA COMERCIO DE DESCARTAVEIS LTDA", status: "Emitida", servico: 5150.0, iss: 103.52, retencao: "Com Retenção" },
+      { id: "smm-20", empresa: "SMM", competencia: "2026-10", data: "15/10/2026", numero: "20", cnpj: "47.965.438/0001-78", tomador: "EQI INVESTIMENTOS CORRETORA DE TITULOS E VALORES MOBILIARIOS S.A.", status: "Emitida", servico: 7350.0, iss: 0.0, retencao: "Sem Retenção" },
+      { id: "smm-19", empresa: "SMM", competencia: "2026-10", data: "14/10/2026", numero: "19", cnpj: "04.423.567/0012-84", tomador: "ENEVA S.A.", status: "Emitida", servico: 5600.0, iss: 0.0, retencao: "Sem Retenção" },
+      { id: "smm-18", empresa: "SMM", competencia: "2026-10", data: "09/10/2026", numero: "18", cnpj: "04.603.213/0001-69", tomador: "CIEAM CENTRO DA INDUSTRIA DO ESTADO DO AMAZONAS", status: "Emitida", servico: 2000.0, iss: 0.0, retencao: "Sem Retenção" },
+      { id: "smm-17", empresa: "SMM", competencia: "2026-10", data: "07/10/2026", numero: "17", cnpj: "00.419.147/0001-10", tomador: "TASK LOGISTICA TRANSPORTES NACIONAIS E INTERNACIONAIS LTDA", status: "Emitida", servico: 1600.0, iss: 0.0, retencao: "Sem Retenção" },
+
+      // SIMONE ELEONORA — Outubro/2026
+      { id: "sim-69", empresa: "SIMONE ELEONORA", competencia: "2026-10", data: "21/10/2026", numero: "69", cnpj: "33.000.167/1131-43", tomador: "PETROLEO BRASILEIRO S A PETROBRAS", status: "Emitida", servico: 1500.0, iss: 49.8, retencao: "Com Retenção" },
+      { id: "sim-68", empresa: "SIMONE ELEONORA", competencia: "2026-10", data: "19/10/2026", numero: "68", cnpj: "33.000.167/1131-43", tomador: "PETROLEO BRASILEIRO S A PETROBRAS", status: "Emitida", servico: 4200.0, iss: 139.44, retencao: "Com Retenção" },
+      { id: "sim-67", empresa: "SIMONE ELEONORA", competencia: "2026-10", data: "02/10/2026", numero: "67", cnpj: "00.360.305/5456-07", tomador: "CAIXA ECONOMICA FEDERAL", status: "Emitida", servico: 1800.0, iss: 59.76, retencao: "Com Retenção" },
+    ];
+
+    const state = {
+      competencia: "2026-10",
+      empresaFiltro: "TODAS",
+      busca: "",
+      notas: structuredClone(INITIAL_NOTAS),
+      aliquotas: structuredClone(DEFAULT_ALIQUOTAS),
+      oneDriveClientId: "",
+      firebaseConfigJson: JSON.stringify(DEFAULT_FIREBASE_CONFIG, null, 2),
+      staging: [],
+      db: null,
+      userId: null,
+      appId: DEFAULT_FIREBASE_CONFIG.projectId,
+    };
+
+    function formatBRL(value) {
+      const num = Number(value) || 0;
+      return num.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+    }
+
+    function formatPct(value) {
+      const num = Number(value) || 0;
+      return `${num.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}%`;
+    }
+
+    function parseMoneyBR(raw) {
+      if (typeof raw === "number") return Number.isFinite(raw) ? raw : 0;
+      if (!raw) return 0;
+      let str = String(raw).replace(/R\$/gi, "").replace(/\s+/g, "").trim();
+      if (!str) return 0;
+      if (str.includes(",") && str.includes(".")) {
+        str = str.replace(/\./g, "").replace(",", ".");
+      } else if (str.includes(",")) {
+        str = str.replace(",", ".");
+      }
+      const val = Number(str);
+      return Number.isFinite(val) ? val : 0;
+    }
+
+    function competenciaFromDateBR(dateStr) {
+      const match = String(dateStr || "").match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
+      if (!match) return null;
+      return `${match[3]}-${match[2]}`;
+    }
+
+    function todayBR() {
+      const d = new Date();
+      const dd = String(d.getDate()).padStart(2, "0");
+      const mm = String(d.getMonth() + 1).padStart(2, "0");
+      const yyyy = d.getFullYear();
+      return `${dd}/${mm}/${yyyy}`;
+    }
+
+    function showToast(msg) {
+      const box = document.getElementById("toastBox");
+      const text = document.getElementById("toastMsg");
+      text.textContent = msg;
+      box.classList.remove("hidden");
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => {
+        box.classList.add("hidden");
+      }, 4200);
+    }
+
+    function appendLog(msg, level = "info") {
+      const box = document.getElementById("importLogBox");
+      if (!box) return;
+      const line = document.createElement("div");
+      const color =
+        level === "ok" ? "text-emerald-300" : level === "warn" ? "text-gold-300" : level === "err" ? "text-rose-300" : "text-slate-200";
+      line.className = color;
+      line.textContent = `[${new Date().toLocaleTimeString("pt-BR")}] ${msg}`;
+      box.appendChild(line);
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function saveLocal() {
+      try {
+        localStorage.setItem(
+          STORAGE_KEY,
+          JSON.stringify({
+            notas: state.notas,
+            aliquotas: state.aliquotas,
+            oneDriveClientId: state.oneDriveClientId,
+          })
+        );
+      } catch (e) {
+        console.warn("Falha ao salvar no localStorage:", e);
+      }
+    }
+
+    async function syncCloud() {
+      saveLocal();
+      if (!state.db || !state.userId) return;
+      try {
+        const ref = doc(state.db, "artifacts", state.appId, "users", state.userId, "apuracao", "dados");
+        await setDoc(ref, {
+          notas: state.notas,
+          aliquotas: state.aliquotas,
+          updatedAt: new Date().toISOString(),
+        });
+      } catch (err) {
+        console.warn("Sincronização Firestore indisponível:", err);
+      }
+    }
+
+    function loadLocal() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed.notas) && parsed.notas.length > 0) {
+          state.notas = parsed.notas;
+        }
+        if (parsed.aliquotas) {
+          state.aliquotas = {
+            SMM: { ...DEFAULT_ALIQUOTAS.SMM, ...(parsed.aliquotas.SMM || {}) },
+            "SIMONE ELEONORA": { ...DEFAULT_ALIQUOTAS["SIMONE ELEONORA"], ...(parsed.aliquotas["SIMONE ELEONORA"] || {}) },
+          };
+        }
+        if (typeof parsed.oneDriveClientId === "string") {
+          state.oneDriveClientId = parsed.oneDriveClientId;
+        }
+      } catch (e) {
+        console.warn("Erro ao carregar dados locais:", e);
+      }
+      try {
+        const savedFb = localStorage.getItem(FIREBASE_CFG_KEY);
+        if (savedFb) {
+          state.firebaseConfigJson = savedFb;
+        }
+      } catch (e) {
+        console.warn("Erro ao carregar config do Firebase:", e);
+      }
+    }
+
+    function parseFirebaseConfigInput(rawStr) {
+      if (!rawStr || !String(rawStr).trim()) return null;
+      let txt = String(rawStr).trim();
+      // Aceita tanto JSON válido quanto objeto JS colado do console (ex.: const firebaseConfig = { ... })
+      const objMatch = txt.match(/\{[\s\S]*\}/);
+      if (objMatch) {
+        txt = objMatch[0];
+      }
+      try {
+        return JSON.parse(txt);
+      } catch (_) {
+        const normalized = txt
+          .replace(/(\b[a-zA-Z0-9_]+\b)\s*:/g, '"$1":')
+          .replace(/'/g, '"')
+          .replace(/,\s*}/g, "}");
+        return JSON.parse(normalized);
+      }
+    }
+
+    async function initOptionalFirebase(customRawJson = "") {
+      try {
+        let cfg = null;
+        const candidateRaw = String(customRawJson || state.firebaseConfigJson || "").trim();
+        if (candidateRaw) {
+          cfg = parseFirebaseConfigInput(candidateRaw);
+        } else if (typeof __firebase_config !== "undefined" && __firebase_config) {
+          cfg = typeof __firebase_config === "string" ? JSON.parse(__firebase_config) : __firebase_config;
+        } else {
+          cfg = DEFAULT_FIREBASE_CONFIG;
+        }
+
+        if (!cfg || !cfg.projectId) return false;
+        if (cfg.projectId) {
+          state.appId = String(cfg.projectId);
+        }
+
+        const app = initializeApp(cfg, `das-${cfg.projectId}-${Date.now()}`);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+
+        if (typeof __initial_auth_token !== "undefined" && __initial_auth_token) {
+          await signInWithCustomToken(auth, __initial_auth_token);
+        } else {
+          await signInAnonymously(auth);
+        }
+
+        const uid = auth.currentUser?.uid;
+        if (!uid) return false;
+
+        state.db = db;
+        state.userId = uid;
+
+        const ref = doc(db, "artifacts", state.appId, "users", uid, "apuracao", "dados");
+        const snap = await getDoc(ref);
+        if (snap.exists()) {
+          const data = snap.data();
+          if (Array.isArray(data.notas) && data.notas.length > 0) {
+            state.notas = data.notas;
+          }
+          if (data.aliquotas) {
+            state.aliquotas = {
+              SMM: { ...DEFAULT_ALIQUOTAS.SMM, ...(data.aliquotas.SMM || {}) },
+              "SIMONE ELEONORA": { ...DEFAULT_ALIQUOTAS["SIMONE ELEONORA"], ...(data.aliquotas["SIMONE ELEONORA"] || {}) },
+            };
+          }
+          saveLocal();
+          renderAll();
+        } else {
+          await setDoc(ref, {
+            notas: state.notas,
+            aliquotas: state.aliquotas,
+            updatedAt: new Date().toISOString(),
+          });
+        }
+
+        const badge = document.getElementById("storageBadge");
+        if (badge) {
+          badge.innerHTML = `<i data-lucide="cloud-check" class="h-3 w-3 text-emerald-300"></i><span>Firestore Conectado</span>`;
+          if (window.lucide) window.lucide.createIcons();
+        }
+        appendLog(`Firebase conectado ao projeto "${cfg.projectId}" (UID: ${uid}).`, "ok");
+        return true;
+      } catch (err) {
+        console.warn("Falha ao conectar Firebase:", err);
+        if (customRawJson) {
+          showToast("Chaves do Firebase inválidas ou sem permissão. Verifique o JSON colado.");
+        }
+        return false;
+      }
+    }
+
+    function calcularEmpresa(empresa) {
+      const notasEmpresa = state.notas.filter(
+        (n) => n.competencia === state.competencia && n.empresa === empresa && String(n.status || "Emitida").toLowerCase() !== "cancelada"
+      );
+
+      let semRetencao = 0;
+      let comRetencao = 0;
+      let totalServico = 0;
+      let totalIssNotas = 0;
+
+      for (const n of notasEmpresa) {
+        const serv = Number(n.servico) || 0;
+        const iss = Number(n.iss) || 0;
+        const isRetido = n.retencao === "Com Retenção" || iss > 0;
+        totalServico += serv;
+        totalIssNotas += iss;
+        if (isRetido) {
+          comRetencao += serv;
+        } else {
+          semRetencao += serv;
+        }
+      }
+
+      const aliq = state.aliquotas[empresa] || DEFAULT_ALIQUOTAS[empresa];
+      const issPct = Number(aliq.iss) || 0;
+      const snPct = Number(aliq.sn) || 0;
+      const combinadaPct = issPct + snPct;
+
+      let impostoEstimado = totalServico * (combinadaPct / 100);
+      if (aliq.abaterIss) {
+        impostoEstimado = Math.max(0, impostoEstimado - totalIssNotas);
+      }
+
+      return {
+        qtd: notasEmpresa.length,
+        semRetencao,
+        comRetencao,
+        totalServico,
+        totalIssNotas,
+        issPct,
+        snPct,
+        combinadaPct,
+        impostoEstimado: Number(impostoEstimado.toFixed(2)),
+      };
+    }
+
+    function renderResumo() {
+      const [ano, mes] = state.competencia.split("-");
+      document.getElementById("lblCompetencia").textContent = `${mes}/${ano}`;
+
+      const smm = calcularEmpresa("SMM");
+      const simone = calcularEmpresa("SIMONE ELEONORA");
+
+      const faturamentoGeral = smm.totalServico + simone.totalServico;
+      const semRetGeral = smm.semRetencao + simone.semRetencao;
+      const comRetGeral = smm.comRetencao + simone.comRetencao;
+      const issNotasGeral = smm.totalIssNotas + simone.totalIssNotas;
+      const totalImpostos = Number((smm.impostoEstimado + simone.impostoEstimado).toFixed(2));
+
+      document.getElementById("kpiTotalImpostos").textContent = formatBRL(totalImpostos);
+      document.getElementById("kpiImpostosCard").textContent = formatBRL(totalImpostos);
+      document.getElementById("kpiFaturamentoGeral").textContent = formatBRL(faturamentoGeral);
+      document.getElementById("kpiQtdNotas").textContent = `${smm.qtd + simone.qtd} NFS-e emitidas no mês`;
+      document.getElementById("kpiSemRetencaoGeral").textContent = formatBRL(semRetGeral);
+      document.getElementById("kpiComRetencaoGeral").textContent = formatBRL(comRetGeral);
+      document.getElementById("kpiIssNotasGeral").textContent = `ISS destacado nas notas: ${formatBRL(issNotasGeral)}`;
+      document.getElementById("kpiSplitEmpresas").textContent = `SMM: ${formatBRL(smm.impostoEstimado)} • Simone: ${formatBRL(simone.impostoEstimado)}`;
+
+      // Card SMM
+      document.getElementById("smmQtdSub").textContent = `${smm.qtd} nota(s) fiscal(is) na competência`;
+      document.getElementById("smmImpostoValor").textContent = formatBRL(smm.impostoEstimado);
+      document.getElementById("smmSemRet").textContent = formatBRL(smm.semRetencao);
+      document.getElementById("smmComRet").textContent = formatBRL(smm.comRetencao);
+      document.getElementById("smmTotal").textContent = formatBRL(smm.totalServico);
+      document.getElementById("smmIssNotas").textContent = formatBRL(smm.totalIssNotas);
+      document.getElementById("smmAliqCombinada").textContent = formatPct(smm.combinadaPct);
+      document.getElementById("smmAliqIss").value = smm.issPct;
+      document.getElementById("smmAliqSn").value = smm.snPct;
+      document.getElementById("smmAbaterIss").checked = Boolean(state.aliquotas.SMM.abaterIss);
+
+      // Card SIMONE ELEONORA
+      document.getElementById("simoneQtdSub").textContent = `${simone.qtd} nota(s) fiscal(is) na competência`;
+      document.getElementById("simoneImpostoValor").textContent = formatBRL(simone.impostoEstimado);
+      document.getElementById("simoneSemRet").textContent = formatBRL(simone.semRetencao);
+      document.getElementById("simoneComRet").textContent = formatBRL(simone.comRetencao);
+      document.getElementById("simoneTotal").textContent = formatBRL(simone.totalServico);
+      document.getElementById("simoneIssNotas").textContent = formatBRL(simone.totalIssNotas);
+      document.getElementById("simoneAliqCombinada").textContent = formatPct(simone.combinadaPct);
+      document.getElementById("simoneAliqIss").value = simone.issPct;
+      document.getElementById("simoneAliqSn").value = simone.snPct;
+      document.getElementById("simoneAbaterIss").checked = Boolean(state.aliquotas["SIMONE ELEONORA"].abaterIss);
+    }
+
+    function renderTabela() {
+      const tbody = document.getElementById("tabelaNotasBody");
+      const termo = state.busca.trim().toLowerCase();
+
+      const filtradas = state.notas.filter((n) => {
+        if (n.competencia !== state.competencia) return false;
+        if (state.empresaFiltro !== "TODAS" && n.empresa !== state.empresaFiltro) return false;
+        if (!termo) return true;
+        return (
+          String(n.numero || "").toLowerCase().includes(termo) ||
+          String(n.tomador || "").toLowerCase().includes(termo) ||
+          String(n.cnpj || "").toLowerCase().includes(termo) ||
+          String(n.empresa || "").toLowerCase().includes(termo)
+        );
+      });
+
+      if (filtradas.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="10" class="px-4 py-8 text-center text-sm text-slate-300">
+              Nenhuma NFS-e encontrada para a competência e filtro selecionados.
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      tbody.innerHTML = filtradas
+        .map((n) => {
+          const isCancelada = String(n.status || "").toLowerCase() === "cancelada";
+          const statusBadge = isCancelada
+            ? `<span class="rounded-full bg-rose-500/20 border border-rose-400/40 px-2.5 py-0.5 text-xs font-semibold text-rose-200">Cancelada</span>`
+            : `<span class="rounded-full bg-emerald-500/20 border border-emerald-400/40 px-2.5 py-0.5 text-xs font-semibold text-emerald-200">Emitida</span>`;
+
+          const retBadge =
+            n.retencao === "Com Retenção" || (Number(n.iss) || 0) > 0
+              ? `<span class="rounded-full bg-sky-500/20 border border-sky-400/40 px-2.5 py-0.5 text-xs font-semibold text-sky-200">Com Retenção</span>`
+              : `<span class="rounded-full bg-amber-500/15 border border-gold-400/35 px-2.5 py-0.5 text-xs font-semibold text-gold-200">Sem Retenção</span>`;
+
+          return `
+            <tr class="${isCancelada ? "opacity-55 line-through" : "hover:bg-abyss-800/55"} transition">
+              <td class="px-3.5 py-3 font-bold text-gold-300 whitespace-nowrap">${n.empresa}</td>
+              <td class="px-3.5 py-3 whitespace-nowrap">${n.data}</td>
+              <td class="px-3.5 py-3 font-extrabold text-white whitespace-nowrap">#${n.numero}</td>
+              <td class="px-3.5 py-3 font-mono text-xs text-slate-200 whitespace-nowrap">${n.cnpj || "-"}</td>
+              <td class="px-3.5 py-3 max-w-xs truncate font-medium text-white" title="${n.tomador}">${n.tomador}</td>
+              <td class="px-3.5 py-3 whitespace-nowrap">${statusBadge}</td>
+              <td class="px-3.5 py-3 text-right font-bold text-white whitespace-nowrap">${formatBRL(n.servico)}</td>
+              <td class="px-3.5 py-3 text-right font-semibold text-gold-200 whitespace-nowrap">${formatBRL(n.iss)}</td>
+              <td class="px-3.5 py-3 text-center whitespace-nowrap">${retBadge}</td>
+              <td class="px-3.5 py-3 text-center whitespace-nowrap no-print">
+                <button type="button" data-edit-id="${n.id}" class="btn-edit rounded-lg p-1.5 text-gold-300 hover:bg-abyss-700 cursor-pointer" title="Editar NFS-e">
+                  <i data-lucide="pencil" class="h-4 w-4"></i>
+                </button>
+                <button type="button" data-del-id="${n.id}" class="btn-del rounded-lg p-1.5 text-rose-300 hover:bg-abyss-700 cursor-pointer" title="Excluir NFS-e">
+                  <i data-lucide="trash-2" class="h-4 w-4"></i>
+                </button>
+              </td>
+            </tr>
+          `;
+        })
+        .join("");
+
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    function renderStaging() {
+      const section = document.getElementById("stagingSection");
+      const list = document.getElementById("stagingList");
+      const countEl = document.getElementById("stagingCount");
+
+      if (!state.staging.length) {
+        section.classList.add("hidden");
+        list.innerHTML = "";
+        return;
+      }
+
+      section.classList.remove("hidden");
+      countEl.textContent = String(state.staging.length);
+
+      list.innerHTML = state.staging
+        .map(
+          (item, idx) => `
+          <div class="glass-subpanel rounded-xl p-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-8 items-end">
+            <div>
+              <label class="mb-1 block text-[10px] font-bold uppercase text-gold-300">Empresa</label>
+              <select data-stg-idx="${idx}" data-stg-field="empresa" class="stg-input input-abyss w-full rounded-lg px-2.5 py-1.5 text-xs">
+                <option value="SMM" ${item.empresa === "SMM" ? "selected" : ""}>SMM</option>
+                <option value="SIMONE ELEONORA" ${item.empresa === "SIMONE ELEONORA" ? "selected" : ""}>SIMONE ELEONORA</option>
+              </select>
+            </div>
+            <div>
+              <label class="mb-1 block text-[10px] font-bold uppercase text-gold-300">Data</label>
+              <input data-stg-idx="${idx}" data-stg-field="data" value="${item.data}" class="stg-input input-abyss w-full rounded-lg px-2.5 py-1.5 text-xs" />
+            </div>
+            <div>
+              <label class="mb-1 block text-[10px] font-bold uppercase text-gold-300">Nº NFS-e</label>
+              <input data-stg-idx="${idx}" data-stg-field="numero" value="${item.numero}" class="stg-input input-abyss w-full rounded-lg px-2.5 py-1.5 text-xs font-bold" />
+            </div>
+            <div class="lg:col-span-2">
+              <label class="mb-1 block text-[10px] font-bold uppercase text-gold-300">Tomador</label>
+              <input data-stg-idx="${idx}" data-stg-field="tomador" value="${item.tomador}" class="stg-input input-abyss w-full rounded-lg px-2.5 py-1.5 text-xs" />
+            </div>
+            <div>
+              <label class="mb-1 block text-[10px] font-bold uppercase text-gold-300">Serviço (R$)</label>
+              <input data-stg-idx="${idx}" data-stg-field="servico" type="number" step="0.01" value="${item.servico}" class="stg-input input-abyss w-full rounded-lg px-2.5 py-1.5 text-xs" />
+            </div>
+            <div>
+              <label class="mb-1 block text-[10px] font-bold uppercase text-gold-300">ISS (R$)</label>
+              <input data-stg-idx="${idx}" data-stg-field="iss" type="number" step="0.01" value="${item.iss}" class="stg-input input-abyss w-full rounded-lg px-2.5 py-1.5 text-xs" />
+            </div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11px] text-slate-300 truncate" title="${item.origem || ""}">${item.origem || "Arquivo"}</span>
+              <button type="button" data-remove-stg="${idx}" class="btn-remove-stg rounded-lg p-1.5 text-rose-300 hover:bg-abyss-800 cursor-pointer" title="Remover item">
+                <i data-lucide="trash-2" class="h-4 w-4"></i>
+              </button>
+            </div>
+          </div>
+        `
+        )
+        .join("");
+
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    function renderAll() {
+      renderResumo();
+      renderTabela();
+      renderStaging();
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    // Extração de texto de PDF via PDF.js + fallback OCR com Tesseract.js
+    async function extractPdfText(file) {
+      const arrayBuffer = await file.arrayBuffer();
+      const pdf = await window.pdfjsLib.getDocument({ data: arrayBuffer }).promise;
+      let fullText = "";
+
+      for (let pageNum = 1; pageNum <= pdf.numPages; pageNum++) {
+        const page = await pdf.getPage(pageNum);
+        const content = await page.getTextContent();
+        const pageStr = content.items.map((it) => ("str" in it ? it.str : "")).join(" ");
+        fullText += `\n${pageStr}`;
+      }
+
+      if (fullText.trim().length >= 35) {
+        appendLog(`PDF "${file.name}": texto extraído diretamente (${pdf.numPages} pág.).`, "ok");
+        return fullText;
+      }
+
+      // Fallback OCR para PDFs digitalizados / imagem
+      appendLog(`PDF "${file.name}": sem texto selecionável. Executando OCR...`, "warn");
+      let ocrText = "";
+      for (let pageNum = 1; pageNum <= pdf.numPages; pageNum++) {
+        const page = await pdf.getPage(pageNum);
+        const viewport = page.getViewport({ scale: 2.0 });
+        const canvas = document.createElement("canvas");
+        canvas.width = viewport.width;
+        canvas.height = viewport.height;
+        const ctx = canvas.getContext("2d");
+        await page.render({ canvasContext: ctx, viewport }).promise;
+        const { data } = await window.Tesseract.recognize(canvas, "por");
+        ocrText += `\n${data.text || ""}`;
+      }
+      return ocrText;
+    }
+
+    function parseNfseText(rawText, fileName) {
+      const clean = String(rawText || "").replace(/\s+/g, " ").trim();
+      const upper = clean.toUpperCase();
+
+      // Prioriza identificação explícita de Prestador/Emitente ou nome do arquivo
+      const fileUpper = String(fileName || "").toUpperCase();
+      const prestadorMatch = clean.match(
+        /(?:PRESTADOR(?:\s*DE\s*SERVI[ÇC]OS)?|EMITENTE|RAZ[ÃA]O\s*SOCIAL\s*(?:DO\s*PRESTADOR)?|NOME\s*EMPRESARIAL)[\s:\-]+([A-Z0-9\s\.\-&\/]{2,65})/i
+      );
+      const prestadorUpper = prestadorMatch ? prestadorMatch[1].toUpperCase() : "";
+
+      let empresa = "SMM";
+      if (
+        fileUpper.includes("SIMONE") ||
+        /\bSIMONE\s+ELEONORA\b/.test(prestadorUpper) ||
+        (/\bSIMONE\b/.test(prestadorUpper) && !/\bSMM\b/.test(prestadorUpper))
+      ) {
+        empresa = "SIMONE ELEONORA";
+      } else if (
+        fileUpper.includes("SMM") ||
+        /\bSMM\b/.test(prestadorUpper) ||
+        /\bSMM\b/.test(upper)
+      ) {
+        empresa = "SMM";
+      } else if (/\bSIMONE\s+ELEONORA\b/.test(upper)) {
+        empresa = "SIMONE ELEONORA";
+      }
+
+      // Tenta extrair número da NFS-e (ex.: NF 34, NFS-e 34, Número da Nota 34)
+      let numero = "";
+      const numPatterns = [
+        /(?:NFS-?E?|NOTA\s*FISCAL|N[ÚU]MERO\s*(?:DA\s*NOTA)?|NF)\s*(?:N[º°o\.]*)?\s*[:\-]?\s*0*([1-9]\d{0,7})\b/i,
+        /\bNF[S\-]?E?\s*0*([1-9]\d{0,7})\b/i,
+      ];
+      for (const pat of numPatterns) {
+        const m = clean.match(pat);
+        if (m && m[1]) {
+          numero = m[1];
+          break;
+        }
+      }
+      if (!numero) {
+        const fileMatch = String(fileName || "").match(/(?:NF[S\-]?E?|NOTA)[\s_\-]*0*([1-9]\d{0,7})/i) || String(fileName || "").match(/\b0*([1-9]\d{0,5})\b/);
+        numero = fileMatch ? fileMatch[1] : String(Date.now()).slice(-4);
+      }
+
+      // Data dd/mm/aaaa
+      const dateMatch = clean.match(/\b(\d{2}\/\d{2}\/\d{4})\b/);
+      const dataFmt = dateMatch ? dateMatch[1] : todayBR();
+
+      // CNPJ / CPF
+      const cnpjMatch = clean.match(/\b(\d{2}\.\d{3}\.\d{3}\/\d{4}-\d{2}|\d{3}\.\d{3}\.\d{3}-\d{2})\b/);
+      const cnpj = cnpjMatch ? cnpjMatch[1] : "";
+
+      // Valores monetários encontrados no texto
+      const moneyMatches = [...clean.matchAll(/(?:R\$\s*)?(\d{1,3}(?:\.\d{3})*,\d{2})/g)].map((m) => parseMoneyBR(m[1]));
+
+      // Tenta identificar ISS específico
+      let iss = 0;
+      const issMatch = clean.match(/(?:VALOR\s*(?:DO\s*)?ISS|ISSQN?|ISS\s*RETIDO)[^\d]{0,25}(?:R\$\s*)?(\d{1,3}(?:\.\d{3})*,\d{2})/i);
+      if (issMatch && issMatch[1]) {
+        iss = parseMoneyBR(issMatch[1]);
+      }
+
+      // Tenta identificar valor do serviço / total
+      let servico = 0;
+      const servMatch = clean.match(/(?:VALOR\s*(?:DO\s*)?SERVI[ÇC]O|VALOR\s*TOTAL\s*(?:DA\s*NOTA)?|TOTAL\s*DO\s*SERVI[ÇC]O)[^\d]{0,25}(?:R\$\s*)?(\d{1,3}(?:\.\d{3})*,\d{2})/i);
+      if (servMatch && servMatch[1]) {
+        servico = parseMoneyBR(servMatch[1]);
+      } else if (moneyMatches.length > 0) {
+        servico = Math.max(...moneyMatches);
+      }
+
+      // Tomador
+      let tomador = "TOMADOR EXTRAÍDO DO PDF";
+      const tomMatch = clean.match(/(?:TOMADOR(?:\s*DE\s*SERVI[ÇC]OS)?|DESTINAT[ÁA]RIO|CLIENTE)[\s:\-]+([A-Z0-9\s\.\-&\/]{4,70}?)(?=\s+(?:CPF|CNPJ|ENDERE[ÇC]O|MUNIC[ÍI]PIO|E-?MAIL|DISCRIMINA[ÇC][ÃA]O|VALOR))/i);
+      if (tomMatch && tomMatch[1]) {
+        tomador = tomMatch[1].trim().toUpperCase();
+      }
+
+      const status = /CANCELAD[AO]/i.test(upper) ? "Cancelada" : "Emitida";
+      const retencao = iss > 0 || /RETID[AO]\s*(?:PELO\s*TOMADOR|NA\s*FONTE)|COM\s*RETEN[ÇC][ÃA]O/i.test(upper) ? "Com Retenção" : "Sem Retenção";
+
+      return {
+        id: `pdf-${empresa}-${numero}-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+        empresa,
+        competencia: competenciaFromDateBR(dataFmt) || state.competencia,
+        data: dataFmt,
+        numero,
+        cnpj,
+        tomador,
+        status,
+        servico,
+        iss,
+        retencao,
+        origem: fileName,
+      };
+    }
+
+    function normalizeRowToNota(row, fileName) {
+      const keys = Object.keys(row || {});
+      const findVal = (candidates) => {
+        for (const k of keys) {
+          const norm = k.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+          if (candidates.some((c) => norm.includes(c))) {
+            return row[k];
+          }
+        }
+        return "";
+      };
+
+      const empRaw = String(findVal(["empresa", "emitente", "prestador"]) || "").toUpperCase();
+      const fileUpper = String(fileName || "").toUpperCase();
+      let empresa = "SMM";
+      if (fileUpper.includes("SIMONE") || empRaw.includes("SIMONE")) {
+        empresa = "SIMONE ELEONORA";
+      } else if (fileUpper.includes("SMM") || empRaw.includes("SMM")) {
+        empresa = "SMM";
+      }
+
+      let dataRaw = findVal(["data", "emissao", "competencia"]);
+      if (typeof dataRaw === "number" && window.XLSX) {
+        const dt = window.XLSX.SSF.parse_date_code(dataRaw);
+        if (dt) {
+          dataRaw = `${String(dt.d).padStart(2, "0")}/${String(dt.m).padStart(2, "0")}/${dt.y}`;
+        }
+      }
+      const dataFmt = String(dataRaw || todayBR()).trim();
+      const numero = String(findVal(["nfs", "nota", "numero", "nf"]) || Date.now().toString().slice(-4)).trim();
+      const cnpj = String(findVal(["cpf", "cnpj", "documento"]) || "").trim();
+      const tomador = String(findVal(["tomador", "cliente", "razao", "nome"]) || "TOMADOR IMPORTADO").trim().toUpperCase();
+      const status = String(findVal(["status", "situacao"]) || "Emitida").trim();
+      const servico = parseMoneyBR(findVal(["servico", "valor", "bruto", "total"]));
+      const iss = parseMoneyBR(findVal(["iss"]));
+      const retRaw = String(findVal(["retencao", "retido"]) || "").toLowerCase();
+      const retencao = retRaw.includes("sem") ? "Sem Retenção" : retRaw.includes("com") || iss > 0 ? "Com Retenção" : "Sem Retenção";
+
+      return {
+        id: `imp-${empresa}-${numero}-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+        empresa,
+        competencia: competenciaFromDateBR(dataFmt) || state.competencia,
+        data: dataFmt,
+        numero,
+        cnpj,
+        tomador,
+        status,
+        servico,
+        iss,
+        retencao,
+        origem: fileName,
+      };
+    }
+
+    async function processFiles(fileList) {
+      const files = Array.from(fileList || []);
+      if (!files.length) return;
+
+      const novasStaging = [];
+
+      for (const file of files) {
+        const ext = (file.name.split(".").pop() || "").toLowerCase();
+        try {
+          if (ext === "pdf") {
+            const text = await extractPdfText(file);
+            const nota = parseNfseText(text, file.name);
+            novasStaging.push(nota);
+            appendLog(`NF #${nota.numero} (${nota.empresa}) extraída de "${file.name}" — Serviço: ${formatBRL(nota.servico)} | ISS: ${formatBRL(nota.iss)}.`, "ok");
+          } else if (ext === "json") {
+            const txt = await file.text();
+            const parsed = JSON.parse(txt);
+            const arr = Array.isArray(parsed) ? parsed : [parsed];
+            arr.forEach((item) => novasStaging.push(normalizeRowToNota(item, file.name)));
+            appendLog(`JSON "${file.name}": ${arr.length} registro(s) carregado(s) para conferência.`, "ok");
+          } else if (ext === "xml") {
+            const txt = await file.text();
+            const parser = new DOMParser();
+            const xmlDoc = parser.parseFromString(txt, "text/xml");
+            const num = xmlDoc.querySelector("Numero, nNF, NumeroNfse")?.textContent || String(Date.now()).slice(-4);
+            const serv = parseMoneyBR(xmlDoc.querySelector("ValorServicos, vServ, BaseCalculo")?.textContent || "0");
+            const iss = parseMoneyBR(xmlDoc.querySelector("ValorIss, vISS, ValorIssRetido")?.textContent || "0");
+            const tom = xmlDoc.querySelector("RazaoSocial, xNome")?.textContent || "TOMADOR XML";
+            const cnpj = xmlDoc.querySelector("Cnpj, Cpf, CNPJ")?.textContent || "";
+            const dtRaw = xmlDoc.querySelector("DataEmissao, dhEmi")?.textContent || todayBR();
+            const dtMatch = dtRaw.match(/(\d{4})-(\d{2})-(\d{2})/);
+            const dataFmt = dtMatch ? `${dtMatch[3]}/${dtMatch[2]}/${dtMatch[1]}` : dataFmtOrToday(dtRaw);
+            const prestadorXml = (
+              xmlDoc.querySelector("PrestadorServico RazaoSocial, Prestador RazaoSocial, emit xNome")?.textContent || ""
+            ).toUpperCase();
+            const fileXmlUpper = String(file.name || "").toUpperCase();
+            const empTxt =
+              fileXmlUpper.includes("SIMONE") || prestadorXml.includes("SIMONE") ? "SIMONE ELEONORA" : "SMM";
+            novasStaging.push({
+              id: `xml-${empTxt}-${num}-${Date.now()}`,
+              empresa: empTxt,
+              competencia: competenciaFromDateBR(dataFmt) || state.competencia,
+              data: dataFmt,
+              numero: num.trim(),
+              cnpj: cnpj.trim(),
+              tomador: tom.trim().toUpperCase(),
+              status: "Emitida",
+              servico: serv,
+              iss,
+              retencao: iss > 0 ? "Com Retenção" : "Sem Retenção",
+              origem: file.name,
+            });
+            appendLog(`XML "${file.name}": NF #${num} carregada para conferência.`, "ok");
+          } else {
+            // .xlsx, .xls, .csv
+            const buf = await file.arrayBuffer();
+            const wb = window.XLSX.read(buf, { type: "array" });
+            const firstSheet = wb.SheetNames[0];
+            const rows = window.XLSX.utils.sheet_to_json(wb.Sheets[firstSheet], { defval: "" });
+            rows.forEach((r) => {
+              if (Object.values(r).some((v) => String(v || "").trim() !== "")) {
+                novasStaging.push(normalizeRowToNota(r, file.name));
+              }
+            });
+            appendLog(`Planilha "${file.name}": ${rows.length} linha(s) lida(s) para conferência.`, "ok");
+          }
+        } catch (err) {
+          console.error(err);
+          appendLog(`Erro ao ler "${file.name}": ${err.message || err}`, "err");
+          showToast(`Falha ao ler "${file.name}". Verifique o arquivo.`);
+        }
+      }
+
+      if (novasStaging.length > 0) {
+        state.staging = [...state.staging, ...novasStaging];
+        renderStaging();
+        showToast(`${novasStaging.length} nota(s) pronta(s) para conferência e consolidação.`);
+      }
+    }
+
+    function dataFmtOrToday(val) {
+      const m = String(val || "").match(/\b(\d{2}\/\d{2}\/\d{4})\b/);
+      return m ? m[1] : todayBR();
+    }
+
+    async function consolidarStaging() {
+      if (!state.staging.length) return;
+
+      let inseridas = 0;
+      let atualizadas = 0;
+      let ultimaCompetencia = state.competencia;
+      let ultimoNumero = "";
+      let ultimaEmpresa = "";
+
+      for (const item of state.staging) {
+        const serv = Number(item.servico) || 0;
+        const iss = Number(item.iss) || 0;
+        const retencao = iss > 0 ? "Com Retenção" : item.retencao || "Sem Retenção";
+        const comp = competenciaFromDateBR(item.data) || item.competencia || state.competencia;
+
+        const existingIdx = state.notas.findIndex(
+          (n) => n.empresa === item.empresa && String(n.numero).trim() === String(item.numero).trim() && n.competencia === comp
+        );
+
+        const notaConsolidada = {
+          id: existingIdx >= 0 ? state.notas[existingIdx].id : item.id || `nota-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+          empresa: item.empresa || "SMM",
+          competencia: comp,
+          data: item.data || todayBR(),
+          numero: String(item.numero || "").trim(),
+          cnpj: String(item.cnpj || "").trim(),
+          tomador: String(item.tomador || "TOMADOR").trim().toUpperCase(),
+          status: item.status || "Emitida",
+          servico: serv,
+          iss,
+          retencao,
+        };
+
+        if (existingIdx >= 0) {
+          state.notas[existingIdx] = notaConsolidada;
+          atualizadas++;
+        } else {
+          state.notas.unshift(notaConsolidada);
+          inseridas++;
+        }
+
+        ultimaCompetencia = comp;
+        ultimoNumero = notaConsolidada.numero;
+        ultimaEmpresa = notaConsolidada.empresa;
+      }
+
+      // Garante que a competência exibida corresponda à nota consolidada
+      state.competencia = ultimaCompetencia;
+      document.getElementById("competenciaInput").value = ultimaCompetencia;
+
+      state.staging = [];
+      await syncCloud();
+      renderAll();
+
+      const [ano, mes] = ultimaCompetencia.split("-");
+      appendLog(
+        `Consolidado em ${mes}/${ano}: NF #${ultimoNumero} (${ultimaEmpresa}) — ${inseridas} nova(s), ${atualizadas} atualizada(s).`,
+        "ok"
+      );
+      showToast(`NF #${ultimoNumero} (${ultimaEmpresa}) consolidada em ${mes}/${ano}!`);
+    }
+
+    function openOneDrivePicker() {
+      const clientId = state.oneDriveClientId || document.getElementById("cfgOneDriveClientId").value.trim();
+      if (!clientId) {
+        showToast("Configure o Client ID do OneDrive na aba 'Firebase & Configs' ou use o botão 'PDF / Planilha'.");
+        switchTab("cloud");
+        return;
+      }
+
+      if (!window.OneDrive) {
+        showToast("SDK do OneDrive não carregou. Use 'PDF / Planilha' para selecionar arquivos.");
+        return;
+      }
+
+      const odOptions = {
+        clientId,
+        action: "download",
+        multiSelect: true,
+        openInNewWindow: true,
+        success: async function (files) {
+          const downloaded = [];
+          for (const f of files.value || []) {
+            const url = f["@microsoft.graph.downloadUrl"];
+            if (!url) continue;
+            const resp = await fetch(url);
+            const blob = await resp.blob();
+            downloaded.push(new File([blob], f.name, { type: blob.type }));
+          }
+          if (downloaded.length) {
+            await processFiles(downloaded);
+          }
+        },
+        cancel: function () {
+          showToast("Seleção do OneDrive cancelada.");
+        },
+        error: function (err) {
+          console.error(err);
+          showToast("Erro ao conectar ao OneDrive.");
+        },
+      };
+
+      window.OneDrive.open(odOptions);
+    }
+
+    function switchTab(tabName) {
+      document.querySelectorAll(".tab-btn").forEach((btn) => {
+        const active = btn.dataset.tab === tabName;
+        btn.className = `tab-btn inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs sm:text-sm cursor-pointer ${
+          active ? "tab-active" : "tab-inactive"
+        }`;
+      });
+      document.querySelectorAll(".tab-panel").forEach((panel) => {
+        panel.classList.toggle("hidden", panel.id !== `tab-${tabName}`);
+      });
+    }
+
+    function openModalNota(nota = null) {
+      const modal = document.getElementById("modalNota");
+      document.getElementById("modalNotaTitulo").textContent = nota ? `Editar NFS-e #${nota.numero}` : "Nova NFS-e";
+      document.getElementById("notaIdInput").value = nota ? nota.id : "";
+      document.getElementById("notaEmpresaInput").value = nota ? nota.empresa : "SMM";
+      document.getElementById("notaDataInput").value = nota ? nota.data : todayBR();
+      document.getElementById("notaNumeroInput").value = nota ? nota.numero : "";
+      document.getElementById("notaCnpjInput").value = nota ? nota.cnpj : "";
+      document.getElementById("notaTomadorInput").value = nota ? nota.tomador : "";
+      document.getElementById("notaStatusInput").value = nota ? nota.status : "Emitida";
+      document.getElementById("notaRetencaoInput").value = nota ? nota.retencao : "Sem Retenção";
+      document.getElementById("notaServicoInput").value = nota ? nota.servico : "";
+      document.getElementById("notaIssInput").value = nota ? nota.iss : 0;
+
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function closeModalNota() {
+      const modal = document.getElementById("modalNota");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    function exportCsv() {
+      const rows = state.notas.filter((n) => n.competencia === state.competencia);
+      const header = ["Empresa", "Competencia", "Data", "NFS-e", "CPF/CNPJ", "Tomador", "Status", "Servico", "ISS", "Retencao"];
+      const lines = [header.join(";")];
+      for (const n of rows) {
+        lines.push(
+          [
+            n.empresa,
+            n.competencia,
+            n.data,
+            n.numero,
+            n.cnpj,
+            `"${String(n.tomador || "").replace(/"/g, '""')}"`,
+            n.status,
+            String(Number(n.servico || 0).toFixed(2)).replace(".", ","),
+            String(Number(n.iss || 0).toFixed(2)).replace(".", ","),
+            n.retencao,
+          ].join(";")
+        );
+      }
+      const blob = new Blob(["\uFEFF" + lines.join("\n")], { type: "text/csv;charset=utf-8;" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `apuracao-das-${state.competencia}.csv`;
+      a.click();
+      showToast("Arquivo CSV exportado.");
+    }
+
+    function exportExcel() {
+      if (!window.XLSX) {
+        exportCsv();
+        return;
+      }
+      const rows = state.notas.filter((n) => n.competencia === state.competencia);
+      const smm = calcularEmpresa("SMM");
+      const sim = calcularEmpresa("SIMONE ELEONORA");
+
+      const wb = window.XLSX.utils.book_new();
+      const wsNotas = window.XLSX.utils.json_to_sheet(rows);
+      const wsResumo = window.XLSX.utils.json_to_sheet([
+        {
+          Empresa: "SMM",
+          Competencia: state.competencia,
+          Sem_Retencao: smm.semRetencao,
+          Com_Retencao: smm.comRetencao,
+          Total_Servico: smm.totalServico,
+          ISS_Notas: smm.totalIssNotas,
+          Aliquota_ISS_Pct: smm.issPct,
+          Aliquota_SN_Pct: smm.snPct,
+          Aliquota_Combinada_Pct: smm.combinadaPct,
+          Estimativa_Imposto: smm.impostoEstimado,
+        },
+        {
+          Empresa: "SIMONE ELEONORA",
+          Competencia: state.competencia,
+          Sem_Retencao: sim.semRetencao,
+          Com_Retencao: sim.comRetencao,
+          Total_Servico: sim.totalServico,
+          ISS_Notas: sim.totalIssNotas,
+          Aliquota_ISS_Pct: sim.issPct,
+          Aliquota_SN_Pct: sim.snPct,
+          Aliquota_Combinada_Pct: sim.combinadaPct,
+          Estimativa_Imposto: sim.impostoEstimado,
+        },
+        {
+          Empresa: "TOTAL CONSOLIDADO",
+          Competencia: state.competencia,
+          Sem_Retencao: smm.semRetencao + sim.semRetencao,
+          Com_Retencao: smm.comRetencao + sim.comRetencao,
+          Total_Servico: smm.totalServico + sim.totalServico,
+          ISS_Notas: smm.totalIssNotas + sim.totalIssNotas,
+          Estimativa_Imposto: Number((smm.impostoEstimado + sim.impostoEstimado).toFixed(2)),
+        },
+      ]);
+
+      window.XLSX.utils.book_append_sheet(wb, wsResumo, "Resumo DAS");
+      window.XLSX.utils.book_append_sheet(wb, wsNotas, "Notas Fiscais");
+      window.XLSX.writeFile(wb, `apuracao-das-${state.competencia}.xlsx`);
+      showToast("Planilha Excel (.xlsx) exportada.");
+    }
+
+    function bindEvents() {
+      document.getElementById("competenciaInput").addEventListener("change", (e) => {
+        state.competencia = e.target.value || "2026-10";
+        renderAll();
+      });
+
+      document.getElementById("fileInput").addEventListener("change", async (e) => {
+        await processFiles(e.target.files);
+        e.target.value = "";
+      });
+
+      const dropZone = document.getElementById("dropZone");
+      dropZone.addEventListener("dragover", (e) => {
+        e.preventDefault();
+        dropZone.classList.add("border-gold-400", "bg-abyss-800/60");
+      });
+      dropZone.addEventListener("dragleave", () => {
+        dropZone.classList.remove("border-gold-400", "bg-abyss-800/60");
+      });
+      dropZone.addEventListener("drop", async (e) => {
+        e.preventDefault();
+        dropZone.classList.remove("border-gold-400", "bg-abyss-800/60");
+        await processFiles(e.dataTransfer.files);
+      });
+
+      document.getElementById("btnOneDrive").addEventListener("click", openOneDrivePicker);
+      document.getElementById("btnOneDriveTab").addEventListener("click", openOneDrivePicker);
+
+      document.getElementById("btnConsolidarStaging").addEventListener("click", consolidarStaging);
+      document.getElementById("btnDescartarStaging").addEventListener("click", () => {
+        state.staging = [];
+        renderStaging();
+        showToast("Itens pendentes descartados.");
+      });
+
+      document.getElementById("stagingList").addEventListener("input", (e) => {
+        const el = e.target.closest(".stg-input");
+        if (!el) return;
+        const idx = Number(el.dataset.stgIdx);
+        const field = el.dataset.stgField;
+        if (!state.staging[idx]) return;
+        if (field === "servico" || field === "iss") {
+          state.staging[idx][field] = parseMoneyBR(el.value);
+        } else {
+          state.staging[idx][field] = el.value;
+        }
+      });
+
+      document.getElementById("stagingList").addEventListener("change", (e) => {
+        const el = e.target.closest(".stg-input");
+        if (!el) return;
+        const idx = Number(el.dataset.stgIdx);
+        const field = el.dataset.stgField;
+        if (state.staging[idx]) {
+          state.staging[idx][field] = el.value;
+        }
+      });
+
+      document.getElementById("stagingList").addEventListener("click", (e) => {
+        const btn = e.target.closest(".btn-remove-stg");
+        if (!btn) return;
+        const idx = Number(btn.dataset.removeStg);
+        state.staging.splice(idx, 1);
+        renderStaging();
+      });
+
+      // Abas principais
+      document.querySelectorAll(".tab-btn").forEach((btn) => {
+        btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+      });
+
+      // Filtro por empresa na tabela
+      document.querySelectorAll(".empresa-filter-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.empresaFiltro = btn.dataset.empresaFilter;
+          document.querySelectorAll(".empresa-filter-btn").forEach((b) => {
+            b.className = `empresa-filter-btn rounded-xl px-3.5 py-2 text-xs font-bold cursor-pointer ${
+              b.dataset.empresaFilter === state.empresaFiltro ? "tab-active" : "tab-inactive"
+            }`;
+          });
+          renderTabela();
+        });
+      });
+
+      document.getElementById("buscaNotaInput").addEventListener("input", (e) => {
+        state.busca = e.target.value;
+        renderTabela();
+      });
+
+      // Alíquotas SMM e SIMONE ELEONORA
+      const updateAliq = async () => {
+        state.aliquotas.SMM.iss = parseFloat(document.getElementById("smmAliqIss").value) || 0;
+        state.aliquotas.SMM.sn = parseFloat(document.getElementById("smmAliqSn").value) || 0;
+        state.aliquotas.SMM.abaterIss = document.getElementById("smmAbaterIss").checked;
+
+        state.aliquotas["SIMONE ELEONORA"].iss = parseFloat(document.getElementById("simoneAliqIss").value) || 0;
+        state.aliquotas["SIMONE ELEONORA"].sn = parseFloat(document.getElementById("simoneAliqSn").value) || 0;
+        state.aliquotas["SIMONE ELEONORA"].abaterIss = document.getElementById("simoneAbaterIss").checked;
+
+        await syncCloud();
+        renderResumo();
+      };
+
+      ["smmAliqIss", "smmAliqSn", "smmAbaterIss", "simoneAliqIss", "simoneAliqSn", "simoneAbaterIss"].forEach((id) => {
+        document.getElementById(id).addEventListener("change", updateAliq);
+      });
+
+      // Modal Nova / Editar NFS-e
+      document.getElementById("btnNovaNota").addEventListener("click", () => openModalNota(null));
+      document.getElementById("btnFecharModal").addEventListener("click", closeModalNota);
+      document.getElementById("btnCancelarModal").addEventListener("click", closeModalNota);
+
+      document.getElementById("formNota").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const idInput = document.getElementById("notaIdInput").value;
+        const dataFmt = document.getElementById("notaDataInput").value.trim() || todayBR();
+        const issVal = parseMoneyBR(document.getElementById("notaIssInput").value);
+        const servVal = parseMoneyBR(document.getElementById("notaServicoInput").value);
+        const retVal = document.getElementById("notaRetencaoInput").value;
+
+        const novaNota = {
+          id: idInput || `manual-${Date.now()}`,
+          empresa: document.getElementById("notaEmpresaInput").value,
+          competencia: competenciaFromDateBR(dataFmt) || state.competencia,
+          data: dataFmt,
+          numero: document.getElementById("notaNumeroInput").value.trim(),
+          cnpj: document.getElementById("notaCnpjInput").value.trim(),
+          tomador: document.getElementById("notaTomadorInput").value.trim().toUpperCase(),
+          status: document.getElementById("notaStatusInput").value,
+          servico: servVal,
+          iss: issVal,
+          retencao: issVal > 0 ? "Com Retenção" : retVal,
+        };
+
+        if (idInput) {
+          const idx = state.notas.findIndex((n) => n.id === idInput);
+          if (idx >= 0) state.notas[idx] = novaNota;
+        } else {
+          state.notas.unshift(novaNota);
+        }
+
+        state.competencia = novaNota.competencia;
+        document.getElementById("competenciaInput").value = novaNota.competencia;
+
+        closeModalNota();
+        await syncCloud();
+        renderAll();
+        showToast(`NFS-e #${novaNota.numero} salva com sucesso.`);
+      });
+
+      // Ações na tabela (editar / excluir)
+      document.getElementById("tabelaNotasBody").addEventListener("click", async (e) => {
+        const editBtn = e.target.closest(".btn-edit");
+        if (editBtn) {
+          const nota = state.notas.find((n) => n.id === editBtn.dataset.editId);
+          if (nota) openModalNota(nota);
+          return;
+        }
+
+        const delBtn = e.target.closest(".btn-del");
+        if (delBtn) {
+          const id = delBtn.dataset.delId;
+          state.notas = state.notas.filter((n) => n.id !== id);
+          await syncCloud();
+          renderAll();
+          showToast("NFS-e removida.");
+        }
+      });
+
+      // Exportação e Impressão
+      document.getElementById("btnExportCsv").addEventListener("click", exportCsv);
+      document.getElementById("btnExportExcel").addEventListener("click", exportExcel);
+      document.getElementById("btnPrint").addEventListener("click", () => window.print());
+
+      // Configurações
+      document.getElementById("btnSalvarConfigs").addEventListener("click", async () => {
+        state.oneDriveClientId = document.getElementById("cfgOneDriveClientId").value.trim();
+        const fbRaw = document.getElementById("cfgFirebaseJson").value.trim();
+        state.firebaseConfigJson = fbRaw;
+        try {
+          if (fbRaw) {
+            localStorage.setItem(FIREBASE_CFG_KEY, fbRaw);
+          } else {
+            localStorage.removeItem(FIREBASE_CFG_KEY);
+          }
+        } catch (_) {}
+        saveLocal();
+
+        if (fbRaw) {
+          const ok = await initOptionalFirebase(fbRaw);
+          if (ok) {
+            await syncCloud();
+            showToast("Firebase conectado e dados sincronizados!");
+          }
+        } else {
+          showToast("Configurações salvas.");
+        }
+      });
+
+      document.getElementById("btnRestaurarPadrao").addEventListener("click", async () => {
+        state.notas = structuredClone(INITIAL_NOTAS);
+        state.aliquotas = structuredClone(DEFAULT_ALIQUOTAS);
+        state.competencia = "2026-10";
+        document.getElementById("competenciaInput").value = "2026-10";
+        await syncCloud();
+        renderAll();
+        showToast("Dados de Outubro/2026 restaurados.");
+      });
+
+      document.getElementById("btnLimparLog").addEventListener("click", () => {
+        document.getElementById("importLogBox").innerHTML = "";
+      });
+    }
+
+    document.addEventListener("DOMContentLoaded", async () => {
+      loadLocal();
+      document.getElementById("cfgOneDriveClientId").value = state.oneDriveClientId || "";
+      document.getElementById("cfgFirebaseJson").value = state.firebaseConfigJson || "";
+      bindEvents();
+      renderAll();
+      await initOptionalFirebase();
+    });
+  </script>
+</body>
+</html>
